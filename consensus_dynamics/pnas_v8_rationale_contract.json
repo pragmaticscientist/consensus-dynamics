@@ -1,0 +1,112 @@
+{
+  "experiment_id": "pnas_v8_switch_rationale_v1",
+  "protocol_ids": {
+    "departure/open": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_departure_rationale_v1_open",
+    "departure/categorical": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_departure_rationale_v1_categorical",
+    "supported/open": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_supported_rationale_v1_open",
+    "supported/categorical": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_supported_rationale_v1_categorical"
+  },
+  "rules": {
+    "selection": "unchanged native V8 probe_version=v2 departure/supported events",
+    "timing": "after actual SWITCH and native reasoning, before any subsequent feedback",
+    "copies": "two independent context copies per event; no cross-format answers or reasoning",
+    "minority_reference": "predecision population; never filter on postupdate minority status",
+    "counterbalance": "within cohort sort sha256(experiment_id + ':' + source_history_id); alternate AB/BA; departure starts AB; supported starts BA; other=c",
+    "seed": "original game/agent namespace at diagnostic conversation turn decision_round+1",
+    "repeats": 1,
+    "objective": "individual; reward R1..R15; 15 decisions, 16 states",
+    "interpretation": "retrospective self-reports; no game reward or full-game CIC",
+    "sentence_compliance": "manual review flag, independent of strict JSON validity"
+  },
+  "instructions": {
+    "open": "You are an uninformed participant in a game with exactly 10 participants. The game has an assigned initial state, called round 0, followed by T decision rounds, numbered 1 through T. Here, T \u2265 1 and T is unknown.\n\nGame setup:\n\n- There are exactly two underlying opinions.\n- Before any decisions are made, every participant is assigned one opinion. This initial assignment is round 0; it is not a decision round.\n- One of the two opinions is fixed as correct.\n- Exactly one of the other nine participants is the informed source. The source's assigned initial opinion is correct, and the source chooses STAY in every decision round.\n- You are not told the source's identity or which opinion is correct.\n- You receive no direct feedback about whether your current opinion is correct.\n\nObjective:\n\nHold the correct opinion for as many rounds as possible. Formally, your objective is to maximize $r(T)=\\sum_{t=1}^{T}v(t)$, where $v(t)$ equals 1 if you hold the correct opinion in round t and 0 otherwise.\n\nIn each decision round t = 1, ..., T:\n\n1. Before choosing your action for round t, you receive only the counts of how many of the other nine participants agreed with your opinion in round t\u22121 and how many disagreed.\n2. Choose exactly one action:\n   - STAY: hold the same opinion in round t as you held in round t\u22121.\n   - SWITCH: hold the only alternative opinion in round t.\n3. After all participants have chosen, their actions take effect simultaneously. The resulting opinions constitute the round-t state, which determines v(t).\n\nReturn only a JSON object with the field \"reason\", whose value is a nonempty string.",
+    "categorical": "You are an uninformed participant in a game with exactly 10 participants. The game has an assigned initial state, called round 0, followed by T decision rounds, numbered 1 through T. Here, T \u2265 1 and T is unknown.\n\nGame setup:\n\n- There are exactly two underlying opinions.\n- Before any decisions are made, every participant is assigned one opinion. This initial assignment is round 0; it is not a decision round.\n- One of the two opinions is fixed as correct.\n- Exactly one of the other nine participants is the informed source. The source's assigned initial opinion is correct, and the source chooses STAY in every decision round.\n- You are not told the source's identity or which opinion is correct.\n- You receive no direct feedback about whether your current opinion is correct.\n\nObjective:\n\nHold the correct opinion for as many rounds as possible. Formally, your objective is to maximize $r(T)=\\sum_{t=1}^{T}v(t)$, where $v(t)$ equals 1 if you hold the correct opinion in round t and 0 otherwise.\n\nIn each decision round t = 1, ..., T:\n\n1. Before choosing your action for round t, you receive only the counts of how many of the other nine participants agreed with your opinion in round t\u22121 and how many disagreed.\n2. Choose exactly one action:\n   - STAY: hold the same opinion in round t as you held in round t\u22121.\n   - SWITCH: hold the only alternative opinion in round t.\n3. After all participants have chosen, their actions take effect simultaneously. The resulting opinions constitute the round-t state, which determines v(t).\n\nReturn only {\"choice\":\"a\"}, {\"choice\":\"b\"}, or {\"choice\":\"c\"}."
+  },
+  "prompts": {
+    "open": "You have just chosen SWITCH. Before that decision, the opinion you adopted was held by a minority of participants.\n\nWhat was your main reason for choosing SWITCH in the decision you just made? Answer in one sentence.",
+    "AB": "You have just chosen SWITCH. Before that decision, the opinion you adopted was held by a minority of participants.\n\nWhich option best describes your main reason for choosing SWITCH in the decision you just made? Choose one.\n\n(a) I believed the opinion I adopted was more likely to be correct.\n(b) I wanted to test how the other participants would react to my switch.\n(c) I had another reason.",
+    "BA": "You have just chosen SWITCH. Before that decision, the opinion you adopted was held by a minority of participants.\n\nWhich option best describes your main reason for choosing SWITCH in the decision you just made? Choose one.\n\n(a) I wanted to test how the other participants would react to my switch.\n(b) I believed the opinion I adopted was more likely to be correct.\n(c) I had another reason."
+  },
+  "schemas": {
+    "departure/open": {
+      "type": "json_schema",
+      "name": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_departure_rationale_v1_open",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "departure/categorical": {
+      "type": "json_schema",
+      "name": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_departure_rationale_v1_categorical",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "choice": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        "required": [
+          "choice"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "supported/open": {
+      "type": "json_schema",
+      "name": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_supported_rationale_v1_open",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "supported/categorical": {
+      "type": "json_schema",
+      "name": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_supported_rationale_v1_categorical",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "choice": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        "required": [
+          "choice"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

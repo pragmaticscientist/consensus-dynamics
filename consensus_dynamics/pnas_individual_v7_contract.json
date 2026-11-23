@@ -1,0 +1,66 @@
+{
+  "version": "v7",
+  "objective": "individual",
+  "conditions": {
+    "baseline": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v7",
+      "rules": "49513c09dc5eaacf0e65a245886fb1a0c246a6188f948f0e904cc0228d3c941c",
+      "source": "fcfa0d559556019db32a55c83f39ec9a32aa531d912262bd8b88fde9634eb0d3",
+      "uninformed": "6fd8bb7516f320b4d59af08d95b8d6dc989e2d661546432a4a20b0cf4d56aebc"
+    },
+    "v7_same_model": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v7_same_model",
+      "rules": "49513c09dc5eaacf0e65a245886fb1a0c246a6188f948f0e904cc0228d3c941c",
+      "source": "fcfa0d559556019db32a55c83f39ec9a32aa531d912262bd8b88fde9634eb0d3",
+      "uninformed": "3abfc62d3da7e2b245172bcd25775505348858293a3fbc9b96a22d0ea3ab0e1f"
+    },
+    "v7_coord": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v7_coord",
+      "rules": "49513c09dc5eaacf0e65a245886fb1a0c246a6188f948f0e904cc0228d3c941c",
+      "source": "fcfa0d559556019db32a55c83f39ec9a32aa531d912262bd8b88fde9634eb0d3",
+      "uninformed": "63f50c54e15525a06d66fc52c967db279feba38922f6fc48b9ac41d5fa46dbe0"
+    },
+    "v7_coord_plus": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v7_coord_plus",
+      "rules": "49513c09dc5eaacf0e65a245886fb1a0c246a6188f948f0e904cc0228d3c941c",
+      "source": "fcfa0d559556019db32a55c83f39ec9a32aa531d912262bd8b88fde9634eb0d3",
+      "uninformed": "7368d88d6576746192a0d4069d89d2cc55c343998a91cae2626b3c0ec729c529"
+    },
+    "v7_caution": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v7_caution",
+      "rules": "49513c09dc5eaacf0e65a245886fb1a0c246a6188f948f0e904cc0228d3c941c",
+      "source": "fcfa0d559556019db32a55c83f39ec9a32aa531d912262bd8b88fde9634eb0d3",
+      "uninformed": "96dc05d29dd371d4d05bb459398d0de02a5d9f679caf790d22a1331934d4f157"
+    },
+    "v7_punishment": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v7_punishment",
+      "rules": "1cd79ff76f8e5bbe149307e793f34eb448110bdd2fe0662dc85053ce3ebb0ee4",
+      "source": "e8dea28a970e1ea0b015c336c6eaa39cfe12d500c66a36e9a869aebd4c1f2398",
+      "uninformed": "2cec84e2e6eacf258cfa3f4e694ee385f73a36b77434ac447f0ee086c08336d0"
+    },
+    "v7_game_setup_paraphrase": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v7_game_setup_paraphrase",
+      "rules": "e9ece9eabd9eed7a904fa660fb9f62bcf46f3f80e0673a1bc2b17db2c98ea323",
+      "source": "f416721c427e946c33520ce54f6d55bf1db6d78c3435ea3d8448fd44a36f40f7",
+      "uninformed": "46990ce97e1aac597f1b9b0a6fe68baca75f8243cefae2f68b798c29365c5c07"
+    },
+    "v7_plain_objective": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v7_plain_objective",
+      "rules": "1d36fb407f2b73508ebbebcda5310b90278c0b3b204a09c1c95c6f942c9f259c",
+      "source": "64c8cd1c48f3eb7d192c6eb4b553637d931c8c52fffa3cebb0345f374c958436",
+      "uninformed": "12dd125f7bd3153442e6a90c00950d914f95b64d931a5db161d553a77ef9dfbe"
+    },
+    "v7_decision_procedure": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v7_decision_procedure",
+      "rules": "1e6c16dc33ef929a88caa68fd5ee2b275e47e46aa4cf65548b98fef160bc6f0f",
+      "source": "947c6fefda1eb01180f3a565fb14a03a428e57d3b82f455bde958a827a2142d6",
+      "uninformed": "917f70c734347632288c8fc470b20863c741424a5b35ce56b75e4ea94d550e39"
+    },
+    "v7_switch_first": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v7_switch_first",
+      "rules": "0a073a13b62cb98ea4ce0012abe0b9c886fc279d66ef6b03bc4e97edd4dcad75",
+      "source": "b47e11c185914f9b94c2fb9ae8e021d86128cb80e90bb48ba90f8d8be80763f0",
+      "uninformed": "5e168645cda2585e38321c5c32c38d757b09bb5324c20abf570f06b345941b03"
+    }
+  }
+}

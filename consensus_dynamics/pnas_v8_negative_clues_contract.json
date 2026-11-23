@@ -1,0 +1,14 @@
+{
+  "v8_no_coord": {
+    "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_no_coord",
+    "rules": "a592ac9ddd0c03348504d15c43af014431ecefb364b4391a6a7054990121e600",
+    "source": "8fd20cc9a47010bc9599af8160bbaf0236f9bd2e725c5072e5ee21b8e2625b9f",
+    "uninformed": "fd97d2ee758f9bb02145f7522c6c30822a036942dd6b4fd35d8797e5213053ce"
+  },
+  "v8_no_coord_plus": {
+    "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_no_coord_plus",
+    "rules": "a592ac9ddd0c03348504d15c43af014431ecefb364b4391a6a7054990121e600",
+    "source": "8fd20cc9a47010bc9599af8160bbaf0236f9bd2e725c5072e5ee21b8e2625b9f",
+    "uninformed": "d710771145d59b7de9aa4a14b2a89745b3ba65da704e67d468affa85a469ed98"
+  }
+}

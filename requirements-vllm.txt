@@ -1,0 +1,16 @@
+# Dedicated local-inference environment; keeps the default analysis install small.
+# Install from the repository root with:
+#   python -m pip install -r requirements-vllm.txt
+#   python -m pip install --no-deps -e .
+-r requirements.txt
+
+# vLLM 0.26.0's PyPI release is the CUDA 13.0 build used by the frozen H100
+# serving profile. The cluster's NVIDIA driver is a host prerequisite, not a
+# Python dependency.
+vllm==0.26.0
+
+# Keep this on the inference environment PATH for compiled worker subprocesses.
+ninja>=1.11,<2
+
+# Needed only when campaign W&B reporting is enabled; offline runs do not import it.
+wandb==0.30.0

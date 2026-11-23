@@ -1,0 +1,18 @@
+{
+  "20": {
+    "initial": "8ee5ad3515066ce2652c55fe44b995fc87ad39d51a9b74f5e1debe95678998e5",
+    "later": "c0f0026d4ca33d2055f65a98f6839f184609ddbbfa52ffc7e8506c0980af4cab",
+    "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_population_n20_wrong_majority_40_v1",
+    "rules": "5e46b57021166155a297e8750b2f37b9b6fbdf7a127e25d803c7b6b566efe1c4",
+    "source": "f1d12c2eef72f32fa613fa12a293ec037b93e7cbb6306b0467744017b83d9020",
+    "uninformed": "5e46b57021166155a297e8750b2f37b9b6fbdf7a127e25d803c7b6b566efe1c4"
+  },
+  "30": {
+    "initial": "c7793232dcf020fbb067cb24c2d4c970228f359502ceac8ec1fc999428bafe40",
+    "later": "5c7e20aa660f57f05b0519d81e37b1b903197c6639014e6b197f77919d554a76",
+    "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_population_n30_wrong_majority_40_v1",
+    "rules": "36247d80b406c8022d6b962aaee5d6e67cdeb62b9fa23d61a08b391d326a9c16",
+    "source": "68fffd465456493a126c44c452d855902421d3afe372ed7d0788dfa6f3cc445b",
+    "uninformed": "36247d80b406c8022d6b962aaee5d6e67cdeb62b9fa23d61a08b391d326a9c16"
+  }
+}

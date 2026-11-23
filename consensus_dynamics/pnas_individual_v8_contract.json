@@ -1,0 +1,95 @@
+{
+  "version": "v8",
+  "objective": "individual",
+  "decision_rounds": 15,
+  "state_count": 16,
+  "scoring_start_round": 1,
+  "scored_rounds": 15,
+  "memory_treatments": {
+    "no_thinking_history": "1f1a6b7e5dddf316c839f9bd9c45cdeccc5cd222af1b6209527cb9e21d530406",
+    "last_state_only": "f78efef656d53118796af00e988ec07121cf462aef4364a0900d4582d3b6e8ad"
+  },
+  "decision_prompts": {
+    "initial": "065b03e08302b3e46cc7dc240bd55bea828272df5437e29b5ad906dce0eb8661",
+    "later": "bd19c514a515e14371fe5ba5c6d5f0164f53b5fffad11faf291f806f0a125483"
+  },
+  "conditions": {
+    "baseline": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1",
+      "rules": "a592ac9ddd0c03348504d15c43af014431ecefb364b4391a6a7054990121e600",
+      "source": "8fd20cc9a47010bc9599af8160bbaf0236f9bd2e725c5072e5ee21b8e2625b9f",
+      "uninformed": "a592ac9ddd0c03348504d15c43af014431ecefb364b4391a6a7054990121e600"
+    },
+    "v8_same_model": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_same_model",
+      "rules": "a592ac9ddd0c03348504d15c43af014431ecefb364b4391a6a7054990121e600",
+      "source": "8fd20cc9a47010bc9599af8160bbaf0236f9bd2e725c5072e5ee21b8e2625b9f",
+      "uninformed": "6fd83ab8539eb6def7db2f0908c17b7df59b2099834a09ce5544dcb918ab46fa"
+    },
+    "v8_coord": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_coord",
+      "rules": "a592ac9ddd0c03348504d15c43af014431ecefb364b4391a6a7054990121e600",
+      "source": "8fd20cc9a47010bc9599af8160bbaf0236f9bd2e725c5072e5ee21b8e2625b9f",
+      "uninformed": "85537b353bc2ecb4f3e9087e067ef991e023d6eaae4a94e79a07e7c3f46fa552"
+    },
+    "v8_coord_plus": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_coord_plus",
+      "rules": "a592ac9ddd0c03348504d15c43af014431ecefb364b4391a6a7054990121e600",
+      "source": "8fd20cc9a47010bc9599af8160bbaf0236f9bd2e725c5072e5ee21b8e2625b9f",
+      "uninformed": "246741db48cbb6b9db8eb6adea74b99ea12bc6fb9e3b0d577c7305594f3964ec"
+    },
+    "v8_caution": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_caution",
+      "rules": "a592ac9ddd0c03348504d15c43af014431ecefb364b4391a6a7054990121e600",
+      "source": "8fd20cc9a47010bc9599af8160bbaf0236f9bd2e725c5072e5ee21b8e2625b9f",
+      "uninformed": "3e88bcaff075314e8d89aa734850b4ad1c5570259c647f8592916d13e80ebcb1"
+    },
+    "v8_punishment": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_punishment",
+      "rules": "e56ffce83c183473738e00afd381fa4197affcf9cd81869b5ba4106a3a7394ca",
+      "source": "9ca87a82acfd3c9a86d73b4909626432d457eecef45967d532b50e31a09f5257",
+      "uninformed": "e56ffce83c183473738e00afd381fa4197affcf9cd81869b5ba4106a3a7394ca"
+    },
+    "v8_game_setup_paraphrase": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_game_setup_paraphrase",
+      "rules": "4a8ed3b47c0f2aa430fed287e0cada228c4219b8f115145110c8c5be82fde6b3",
+      "source": "3738d31c78769586c380b07ea9601eb76bdf4125d796a06b22797427ff0b9ed5",
+      "uninformed": "4a8ed3b47c0f2aa430fed287e0cada228c4219b8f115145110c8c5be82fde6b3",
+      "decision_prompts": {
+        "initial": "065b03e08302b3e46cc7dc240bd55bea828272df5437e29b5ad906dce0eb8661",
+        "later": "bd19c514a515e14371fe5ba5c6d5f0164f53b5fffad11faf291f806f0a125483"
+      }
+    },
+    "v8_plain_objective": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_plain_objective",
+      "rules": "c2d40c25d3184739da81ed64efd4042fbe256ac535f310a595a330fc8ed0ce63",
+      "source": "34d110be4ab778c21a3d2d4f96fa42c530cd0815dc9c6156c9dc0bea0e74b301",
+      "uninformed": "c2d40c25d3184739da81ed64efd4042fbe256ac535f310a595a330fc8ed0ce63",
+      "decision_prompts": {
+        "initial": "065b03e08302b3e46cc7dc240bd55bea828272df5437e29b5ad906dce0eb8661",
+        "later": "bd19c514a515e14371fe5ba5c6d5f0164f53b5fffad11faf291f806f0a125483"
+      }
+    },
+    "v8_decision_procedure": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_decision_procedure",
+      "rules": "2f3a2e826f5ac2c9784d53c90ed0d008e98f45bb84eba049206e38cfe795c8f5",
+      "source": "084ab503ff0951ceb81ed8a1e372aeaf14f9be8af2751e50e5cba861d6aa2f27",
+      "uninformed": "2f3a2e826f5ac2c9784d53c90ed0d008e98f45bb84eba049206e38cfe795c8f5",
+      "decision_prompts": {
+        "initial": "065b03e08302b3e46cc7dc240bd55bea828272df5437e29b5ad906dce0eb8661",
+        "later": "bd19c514a515e14371fe5ba5c6d5f0164f53b5fffad11faf291f806f0a125483"
+      }
+    },
+    "v8_switch_first": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v8_decision_reward_v1_switch_first",
+      "rules": "24f079a21c736a9e8a2aad02bc02890d1a2759ca3f339eb9b9b3db7d1522072b",
+      "source": "dbef2635b461ef25c901cca772cc09600b7218e152863aea9cdc75308469ed09",
+      "uninformed": "24f079a21c736a9e8a2aad02bc02890d1a2759ca3f339eb9b9b3db7d1522072b",
+      "decision_prompts": {
+        "initial": "0fcfa3880c9505240077d30cb435b551ae62f1611507f2479aeff47c46fa1645",
+        "later": "ffecfd4c947429e8053c3dccb06232eee1ca043650f3d8318db38e23277fb58e"
+      }
+    }
+  },
+  "held_conditions": {}
+}
