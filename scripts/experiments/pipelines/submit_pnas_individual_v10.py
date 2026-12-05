@@ -384,7 +384,7 @@ def plan_job(args, key: str, model: str, condition: str | None = None,
     spec = VLLM_MODEL_SPECS[model]
     serving = serving_config_for_model(model)
     environment = {"AMOS_PROJECT_DIR":str(args.project_dir), "AMOS_INFERENCE_ENV":str(args.inference_env),
-        "AMOS_RUNNER_PYTHON":str(args.inference_env/"bin/python"), "AMOS_SERVING_PROFILE":serving.profile_id,
+        "AMOS_MODEL_ROOT":str(args.model_root.resolve()), "AMOS_RUNNER_PYTHON":str(args.inference_env/"bin/python"), "AMOS_SERVING_PROFILE":serving.profile_id,
         "AMOS_VLLM_EXECUTION_MODE":"compiled", "AMOS_WANDB_MODE":"disabled", "USER":getpass.getuser(),
         "MAX_PARALLEL_GAMES":1 if serial else 20 if controls else 2, "MAX_NUM_SEQS":10,
         "AMOS_PNAS_V10_OUTPUT_ROOT":str(target)}
@@ -422,8 +422,9 @@ def plan_job(args, key: str, model: str, condition: str | None = None,
         if task_ids_file is not None and not controls:
             runner_args += ["--task-ids-file",str(task_ids_file)]
             environment["AMOS_PNAS_V10_TASK_IDS_FILE"]=str(task_ids_file)
+        if not hybrid:
+            runner_args += ["--checkpoint", str(args.model_root.resolve() / spec.model_dir)]
         if controls:
-            runner_args += ["--checkpoint",str(args.model_root/spec.model_dir)]
             if key == "belief-probes":
                 probe_version = getattr(args, "probe_version", "v2")
                 runner_args += ["--probe-version", probe_version]
