@@ -1,0 +1,70 @@
+{
+  "prompt_version": "v10",
+  "designs": {
+    "ablations": "pnas_v10_ablation_wrong_majority_40_v1",
+    "other-models": "pnas_v10_other_models_wrong_majority_40_v1"
+  },
+  "supports": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    2498353670166955377,
+    6846838996429878963,
+    8129244697074781889,
+    6439609146822317169,
+    6728883460948605123,
+    2395398345418860991,
+    7200058058000281276,
+    298016318659094249,
+    8842976304262788939,
+    152567206013833611
+  ],
+  "decision_rounds": 15,
+  "ablation_model": "gemma4-31b",
+  "other_models": [
+    "llama3.1-70b",
+    "qwen3.8-27b",
+    "gpt-oss-120b",
+    "qwen3.6-27b",
+    "llama3.3-70b"
+  ],
+  "baseline_protocol": "relative_feedback_stay_switch_individual_objective_v10_decision_reward_v1",
+  "baseline_rules_sha256": "6cfd7dbbbb5300b6b44e314e644e67491876b6ae5c6e88165c5c9c76309fe699",
+  "ablations": {
+    "v10_game_setup_paraphrase": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v10_game_setup_paraphrase_v1",
+      "rules": "c6c4ff5288773add2518fdcf8a4fd8a5f6319b48d3473b933341547366449117",
+      "source": "d49b48a12f15c1d7005293616cfb3dd5346f66367738b1c4a17f5d5668bfb5fe",
+      "uninformed": "c6c4ff5288773add2518fdcf8a4fd8a5f6319b48d3473b933341547366449117",
+      "initial": "065b03e08302b3e46cc7dc240bd55bea828272df5437e29b5ad906dce0eb8661",
+      "later": "bd19c514a515e14371fe5ba5c6d5f0164f53b5fffad11faf291f806f0a125483"
+    },
+    "v10_plain_objective": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v10_plain_objective_v1",
+      "rules": "b5960f06c60cd20e8bfa31bc2b4b240769faa1c976c7c63f812ef46e0c4cfec3",
+      "source": "4c3fdc87fe31f3d1426fc9622aa7bc1cf567319fec07f45f74503a2b1d9837c1",
+      "uninformed": "b5960f06c60cd20e8bfa31bc2b4b240769faa1c976c7c63f812ef46e0c4cfec3",
+      "initial": "065b03e08302b3e46cc7dc240bd55bea828272df5437e29b5ad906dce0eb8661",
+      "later": "bd19c514a515e14371fe5ba5c6d5f0164f53b5fffad11faf291f806f0a125483"
+    },
+    "v10_decision_procedure": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v10_decision_procedure_v1",
+      "rules": "2926fdc477f7730acf0131b403315c9ef343e5153b066663e930c10715c2cd63",
+      "source": "d43e6a44a76f473060e69d8909b2e075c1924a558bd33efb72c50d24f5a9797a",
+      "uninformed": "2926fdc477f7730acf0131b403315c9ef343e5153b066663e930c10715c2cd63",
+      "initial": "065b03e08302b3e46cc7dc240bd55bea828272df5437e29b5ad906dce0eb8661",
+      "later": "bd19c514a515e14371fe5ba5c6d5f0164f53b5fffad11faf291f806f0a125483"
+    },
+    "v10_switch_first": {
+      "protocol": "relative_feedback_stay_switch_individual_objective_v10_switch_first_v1",
+      "rules": "22fc5899f40468b8a581cbbd3921d1b6fe510f5d2d18090e4ba0d9e33b91ed6a",
+      "source": "d3d0b479a331a2dea77146273c3ae8a65ca9ca9e1cdafa7afe1a5d6e1ec999af",
+      "uninformed": "22fc5899f40468b8a581cbbd3921d1b6fe510f5d2d18090e4ba0d9e33b91ed6a",
+      "initial": "0fcfa3880c9505240077d30cb435b551ae62f1611507f2479aeff47c46fa1645",
+      "later": "ffecfd4c947429e8053c3dccb06232eee1ca043650f3d8318db38e23277fb58e"
+    }
+  }
+}

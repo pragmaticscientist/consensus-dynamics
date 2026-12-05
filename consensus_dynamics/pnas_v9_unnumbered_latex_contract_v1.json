@@ -1,0 +1,41 @@
+{
+  "schema_version": "pnas_v9_unnumbered_latex_contract_v1",
+  "design": "pnas_v9_unnumbered_latex_wrong_majority_40_v1",
+  "family": "format-baseline",
+  "condition": "v9_unnumbered_latex_v1",
+  "protocol": "relative_feedback_stay_switch_individual_objective_v9_decision_reward_v1_unnumbered_latex_v1",
+  "uninformed": "b1bda80daa71c9af43eb9cdf7812fa7136d81e3a8b40f6abe3642e420a90cbb6",
+  "source": "581d549f40495fdfe2aeb6dea54a88b07b60111327d5ee0c108a9c4897d10d37",
+  "rules": "b1bda80daa71c9af43eb9cdf7812fa7136d81e3a8b40f6abe3642e420a90cbb6",
+  "decision_prompts": {
+    "initial": "065b03e08302b3e46cc7dc240bd55bea828272df5437e29b5ad906dce0eb8661",
+    "later": "bd19c514a515e14371fe5ba5c6d5f0164f53b5fffad11faf291f806f0a125483"
+  },
+  "supports": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    2498353670166955377,
+    6846838996429878963,
+    8129244697074781889,
+    6439609146822317169,
+    6728883460948605123,
+    2395398345418860991,
+    7200058058000281276,
+    298016318659094249,
+    8842976304262788939,
+    152567206013833611
+  ],
+  "models": [
+    "gemma4-31b",
+    "gpt-6-luna"
+  ],
+  "objective": "individual",
+  "decision_rounds": 15,
+  "state_count": 16,
+  "scoring_start_round": 1,
+  "scored_rounds": 15
+}

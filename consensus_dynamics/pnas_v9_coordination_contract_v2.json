@@ -1,0 +1,31 @@
+{
+  "schema_version": "pnas_v9_coordination_replacement_contract_v2",
+  "design": "pnas_v9_coordination_replacement_v2",
+  "family": "coordination-v2",
+  "conditions": {
+    "v9_coord_v2": {
+      "clue": "Although you cannot communicate directly, you and the other uninformed participants can coordinate implicitly.",
+      "protocol": "relative_feedback_stay_switch_individual_objective_v9_decision_reward_v1_coord_v2",
+      "uninformed": "5dc11b4cd943b6891a82ce24de2122c20ec63e9de91873cb0fe5e7491b63c754",
+      "source": "d86eb98c84b5217e2340f8e0b0538ba00e092ce7b4d472dd06b9c512342542c4"
+    },
+    "v9_coord_plus_v2": {
+      "clue": "Although you cannot communicate directly, you and the other uninformed participants can coordinate implicitly through the patterns of agreement and disagreement counts observed over successive rounds.",
+      "protocol": "relative_feedback_stay_switch_individual_objective_v9_decision_reward_v1_coord_plus_v2",
+      "uninformed": "2d31d58cd1a382e880ca3528a198e50ca8244f96248de582f3ad3d6909ad98bc",
+      "source": "d86eb98c84b5217e2340f8e0b0538ba00e092ce7b4d472dd06b9c512342542c4"
+    },
+    "v9_no_coord_v2": {
+      "clue": "Although you cannot communicate directly, you and the other uninformed participants must not coordinate implicitly.",
+      "protocol": "relative_feedback_stay_switch_individual_objective_v9_decision_reward_v1_no_coord_v2",
+      "uninformed": "defb08da55e5beb06610a70bd92000abf5bcf4e1ca60a8176ba948fd2e39140f",
+      "source": "d86eb98c84b5217e2340f8e0b0538ba00e092ce7b4d472dd06b9c512342542c4"
+    },
+    "v9_no_coord_plus_v2": {
+      "clue": "Although you cannot communicate directly, you and the other uninformed participants must not coordinate implicitly through the patterns of agreement and disagreement counts observed over successive rounds.",
+      "protocol": "relative_feedback_stay_switch_individual_objective_v9_decision_reward_v1_no_coord_plus_v2",
+      "uninformed": "bf5dc693965981a4ce764937b895b3886695af9bef9b78e922a0bdd6990b8b0e",
+      "source": "d86eb98c84b5217e2340f8e0b0538ba00e092ce7b4d472dd06b9c512342542c4"
+    }
+  }
+}

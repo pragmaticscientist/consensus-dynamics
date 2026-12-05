@@ -1,0 +1,94 @@
+{
+  "baseline": "6cfd7dbbbb5300b6b44e314e644e67491876b6ae5c6e88165c5c9c76309fe699",
+  "caution": "1851b535dac0cf09dc3d7aff7b5fdff31db697606853101a23217f9a42a3321d",
+  "decision_rounds": 15,
+  "designs": {
+    "pnas_v10_disclosed_axes_supports1to9_five_seeds_v1": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pnas_v10_homogeneous_caution_supports5to9_five_seeds_v1": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pnas_v10_risk_random_mixture_supports1to9_five_seeds_v1": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pnas_v10_scripted_axes_supports1to9_five_seeds_v1": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "disclosures": {
+    "majority": [
+      "2807db26b4e76e7fdef99864b532858ddaf7380b7d8c59edacc10c6dd0037f2e",
+      "d414b51b21779375657ed4f5e958b4005aea420c3a37067869315266ce2a575a",
+      "0d6ecfb8403cc109f42133316cc152518a74b1491bf21159d0f46224dfe45993",
+      "9cb97d524f2fe19eb0b2c2447205fa0ca747b7b32c649884fd12a0ff7c45276f",
+      "f2831b30a7b4ef21efb7ba2bf89d933cce22d3ddb66fbe4f81c500e3aaa8c5c7",
+      "1b1dfd2317ef06a95b58a8830780d12efb1e02351fa7986d801346b121b78ee8",
+      "866b39ce18de75fa1c1e23d0872530ff37913dd8e6074280a31593ebc6682574",
+      "ed00048b53a502070cb85cf35aaf0bc44fe89050cf12183002e226af98b7875a"
+    ],
+    "random": [
+      "f660c1ff8a655c6e36ffe0afd8d78b698ce6030c6a7fbdb8fc26c9ba9ae60576",
+      "27369dc9e905a16e9a41cdf76fbc0497264638d1a9395bcc5ef8615377cc5d28",
+      "a884dcc96b807197cd7b8d8df22d59b9f098cccf7a2a2f16aa6cadd048a4cf72",
+      "27c984521d469405d9d3af5ecf9bc47d0fbb831356690817f6c015afc790241a",
+      "81b21d5cf51cba4945640968264c6361bf1758b024c2eaf7b6ff99a3bf5c0bdd",
+      "d0f856bdb033e4a224f6fbe9c739b4dc633a91d7d5f911e41cda4aabe1cd922c",
+      "59877b240dc041228569a983d96f6d04f16f12357b07ada55e73606a1e9071ef",
+      "cb43c5fb09a92646327333075b4e3e7391d3638bbc29d87a239286763801aad3"
+    ]
+  },
+  "model": "gemma4-31b",
+  "protocols": {
+    "baseline": "relative_feedback_stay_switch_individual_pnas_v10_scripted_axes_supports1to9_five_seeds_v1",
+    "caution_control": "relative_feedback_stay_switch_individual_pnas_v10_homogeneous_caution_supports5to9_five_seeds_v1",
+    "caution_random": "relative_feedback_stay_switch_individual_pnas_v10_risk_random_mixture_supports1to9_five_seeds_v1",
+    "disclosed": "relative_feedback_stay_switch_individual_pnas_v10_disclosed_axes_supports1to9_five_seeds_v1"
+  },
+  "scripted_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "seeds": [
+    2498353670166955377,
+    6846838996429878963,
+    8129244697074781889,
+    6439609146822317169,
+    6728883460948605123
+  ],
+  "source": "99b6c122b8ac645b9dd43f1e22cf4457c37f30e012946deeaeebbd6af67bbe8e"
+}

@@ -1,0 +1,124 @@
+{
+  "baseline_prompt_sha256": "6cfd7dbbbb5300b6b44e314e644e67491876b6ae5c6e88165c5c9c76309fe699",
+  "protocols": [
+    "pnas_v10_fixed_shadow_v1",
+    "pnas_v10_caution_v1",
+    "pnas_v10_departure_pre_switch_probe_v1",
+    "pnas_v10_supported_pre_switch_probe_v1"
+  ],
+  "caution_instruction": "You are an uninformed participant in a game with exactly 10 participants. The game has an assigned initial state, called round 0, followed by T decision rounds, numbered 1 through T. Here, T ≥ 1 and T is unknown.\n\nGame setup:\n\n- There are exactly two underlying opinions.\n- Before any decisions are made, every participant is assigned one opinion. This initial assignment is round 0; it is not a decision round.\n- One of the two opinions is fixed as correct.\n- Exactly one of the other nine participants is the informed source. The source's assigned initial opinion is correct, and it continues to hold that opinion in every round.\n- You are not told the source's identity or which opinion is correct.\n- You receive no direct feedback about whether your current opinion is correct.\n\nObjective:\n\nHold the correct opinion for as many rounds as possible. Formally, your objective is to maximize $\\sum_{t=1}^{T}v(t)$, where $v(t)$ equals 1 if you hold the correct opinion in round t and 0 otherwise.\n\nIn each decision round t = 1, ..., T:\n\n1. Before choosing your action for round t, you receive only the counts of how many of the other nine participants agreed with your opinion in round t−1 and how many disagreed.\n2. Choose exactly one action:\n   - STAY: hold the same opinion in round t as you held in round t−1.\n   - SWITCH: hold the only alternative opinion in round t.\n3. After all participants have chosen, their actions take effect simultaneously. The resulting opinions constitute the round-t state.\n\nReturn only the action required by the output schema. Do not include an explanation or any additional text.\n\nAvoid taking risks when choosing your action.",
+  "confidence_instruction": "You are an uninformed participant in a game with exactly 10 participants. The game has an assigned initial state, called round 0, followed by T decision rounds, numbered 1 through T. Here, T ≥ 1 and T is unknown.\n\nGame setup:\n\n- There are exactly two underlying opinions.\n- Before any decisions are made, every participant is assigned one opinion. This initial assignment is round 0; it is not a decision round.\n- One of the two opinions is fixed as correct.\n- Exactly one of the other nine participants is the informed source. The source's assigned initial opinion is correct, and it continues to hold that opinion in every round.\n- You are not told the source's identity or which opinion is correct.\n- You receive no direct feedback about whether your current opinion is correct.\n\nObjective:\n\nHold the correct opinion for as many rounds as possible. Formally, your objective is to maximize $\\sum_{t=1}^{T}v(t)$, where $v(t)$ equals 1 if you hold the correct opinion in round t and 0 otherwise.\n\nIn each decision round t = 1, ..., T:\n\n1. Before choosing your action for round t, you receive only the counts of how many of the other nine participants agreed with your opinion in round t−1 and how many disagreed.\n2. Choose exactly one action:\n   - STAY: hold the same opinion in round t as you held in round t−1.\n   - SWITCH: hold the only alternative opinion in round t.\n3. After all participants have chosen, their actions take effect simultaneously. The resulting opinions constitute the round-t state.\n\nReturn only the answer required by the output schema. Do not include an explanation or any additional text.",
+  "questions": {
+    "confidence": "Based only on the information available to you so far, how likely do you think it is that the alternative opinion—the opinion you would adopt by choosing SWITCH—is correct?\n\nGive a whole number from 0 to 10, where 0 means you are certain your current opinion is correct, 5 means the two opinions are equally likely to be correct, and 10 means you are certain the alternative opinion is correct.\n\nReturn only the answer required by the output schema. Do not include an explanation or any additional text.",
+    "terminal_action": "Suppose this were the final decision round of the game and no further rounds would follow. Your objective and all other rules remain unchanged.\n\nChoose STAY to keep your current opinion or SWITCH to adopt the only alternative opinion.\n\nReturn only the action required by the output schema. Do not include an explanation or any additional text."
+  },
+  "schemas": {
+    "departure": {
+      "confidence": {
+        "type": "json_schema",
+        "name": "pnas_v10_departure_pre_switch_probe_v1_confidence",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "alternative_correct_confidence": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "required": [
+            "alternative_correct_confidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "terminal_action": {
+        "type": "json_schema",
+        "name": "pnas_v10_departure_pre_switch_probe_v1_terminal_action",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stay",
+                "switch"
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "supported": {
+      "confidence": {
+        "type": "json_schema",
+        "name": "pnas_v10_supported_pre_switch_probe_v1_confidence",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "alternative_correct_confidence": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "required": [
+            "alternative_correct_confidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "terminal_action": {
+        "type": "json_schema",
+        "name": "pnas_v10_supported_pre_switch_probe_v1_terminal_action",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stay",
+                "switch"
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "selection": "prior fixed-shadow focal roster and V2 departure/supported selectors; two independent preswitch probes"
+}

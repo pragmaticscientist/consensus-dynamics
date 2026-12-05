@@ -1,0 +1,39 @@
+{
+  "design": "pnas_v10_risk_majority_mixture_supports1to9_five_seeds_v1",
+  "protocol": "relative_feedback_stay_switch_individual_v10_risk_majority_mixtures_v1",
+  "prompt_suffix": "Avoid taking risks when choosing your action.",
+  "instructions_sha256": "1851b535dac0cf09dc3d7aff7b5fdff31db697606853101a23217f9a42a3321d",
+  "source_instructions_sha256": "99b6c122b8ac645b9dd43f1e22cf4457c37f30e012946deeaeebbd6af67bbe8e",
+  "supports": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "seeds": [
+    2498353670166955377,
+    6846838996429878963,
+    8129244697074781889,
+    6439609146822317169,
+    6728883460948605123
+  ],
+  "majority_followers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "random_agents": 0,
+  "role_disclosure": null,
+  "model": "gemma4-31b",
+  "decision_rounds": 15
+}

@@ -34,6 +34,8 @@ from .experiment import (
     PROMPT_VERSION_V6,
     PROMPT_VERSION_V7,
     PROMPT_VERSION_V8,
+    PROMPT_VERSION_V9,
+    PROMPT_VERSION_V10,
     PROMPT_VERSIONS,
     PROTOCOL,
     V2_SUBSAMPLE_SEED_SCHEME,
@@ -214,25 +216,31 @@ def validate_artifact(result: dict[str, Any], *, label: str = "artifact") -> Non
     )
     check(instruction_variant in INSTRUCTION_VARIANTS, "invalid instruction variant")
     prompt_version = config.get("prompt_version", LEGACY_PROMPT_VERSION)
-    is_pnas = prompt_version in (PROMPT_VERSION_V7, PROMPT_VERSION_V8)
+    is_pnas = prompt_version in (PROMPT_VERSION_V7, PROMPT_VERSION_V8, PROMPT_VERSION_V9, PROMPT_VERSION_V10)
     if is_pnas:
-        if prompt_version == PROMPT_VERSION_V8:
+        if prompt_version == PROMPT_VERSION_V10:
+            from . import pnas_individual_v10 as v7
+            v7.check_prompt_contract()
+        elif prompt_version == PROMPT_VERSION_V9:
+            from . import pnas_individual_v9 as v7
+            v7.check_prompt_contract()
+        elif prompt_version == PROMPT_VERSION_V8:
             from . import pnas_individual_v8 as v7
         else:
             from . import pnas_individual_v7 as v7
         check(config.get("instruction_variant") == "individual_goal", "V7 objective must be explicit and individual")
         check(config.get("num_rounds") == v7.NUM_ROUNDS and config.get("post_consensus_rounds") is None,
               "PNAS horizon must match its frozen version without early stopping")
-        if prompt_version == PROMPT_VERSION_V8:
+        if prompt_version in (PROMPT_VERSION_V8, PROMPT_VERSION_V9, PROMPT_VERSION_V10):
             check(config.get("decision_rounds") == 15 and config.get("state_count") == 16,
-                  "V8 requires explicit 15-decision, 16-state metadata")
+                  f"{prompt_version.upper()} requires explicit 15-decision, 16-state metadata")
     prompt_condition = config.get("prompt_condition")
     memory_condition = config.get("memory_condition")
     population_size = config.get("num_agents")
     check(population_size in (NUM_AGENTS, ELEVEN_AGENT_POPULATION, *population_scaling.POPULATIONS), "unsupported population size")
     is_eleven_agent = population_size == ELEVEN_AGENT_POPULATION
     is_population_scaling = population_size in population_scaling.POPULATIONS
-    if is_population_scaling and prompt_version == PROMPT_VERSION_V8:
+    if is_population_scaling and prompt_version in (PROMPT_VERSION_V8, PROMPT_VERSION_V10):
         check(
             config.get("population_size_protocol") == v7.POPULATION_DESIGNS[population_size]
             and config.get("protocol_variant") == v7.POPULATION_DESIGNS[population_size]
@@ -241,7 +249,7 @@ def validate_artifact(result: dict[str, Any], *, label: str = "artifact") -> Non
             and type(config.get("agent_models")) is dict
             and set(config["agent_models"]) == {str(i) for i in range(population_size)}
             and all(model == config.get("model") for model in config["agent_models"].values()),
-            "V8 population-scaling identity mismatch",
+            f"{prompt_version.upper()} population-scaling identity mismatch",
         )
     if is_population_scaling and not is_pnas:
         check(
@@ -648,7 +656,9 @@ def validate_artifact(result: dict[str, Any], *, label: str = "artifact") -> Non
     mixture = mixture_variant in (
         risk_random.PROTOCOL_VARIANT, GEMMA_MIXTURE_PROTOCOL_VARIANT,
         GEMMA_DISCLOSED_MIXTURE_PROTOCOL_VARIANT,
-    ) or (is_pnas and mixture_variant in (v7.MIXTURE_DESIGN, v7.DISCLOSED_DESIGN, v7.RISK_RANDOM_DESIGN, *getattr(v7, "FIGURE5_MIXTURE_EXTENSION_DESIGNS", ())))
+    ) or (is_pnas and mixture_variant in (v7.MIXTURE_DESIGN, v7.DISCLOSED_DESIGN, v7.RISK_RANDOM_DESIGN, *getattr(v7, "FIGURE5_MIXTURE_EXTENSION_DESIGNS", ()))) or (
+        prompt_version == PROMPT_VERSION_V10 and mixture_variant == v7.RISK_MAJORITY_DESIGN
+    )
     if is_pnas:
         try:
             v7.validate_settings(seed=seed, model=model, family=mixture_variant,
@@ -667,7 +677,13 @@ def validate_artifact(result: dict[str, Any], *, label: str = "artifact") -> Non
         from .vllm_model_registry import VLLM_MODEL_SPECS
         disclosed = mixture_variant == GEMMA_DISCLOSED_MIXTURE_PROTOCOL_VARIANT or (is_pnas and mixture_variant in (v7.DISCLOSED_DESIGN, *getattr(v7, "FIGURE5_DISCLOSED_EXTENSION_DESIGNS", ())))
         expected_seeds = v7.SEEDS[:5] if is_pnas else GEMMA_DISCLOSED_MIXTURE_SEEDS if disclosed else SEEDS
-        expected_supports = (v7.supports_for_design(mixture_variant) if mixture_variant in getattr(v7, "FIGURE5_MIXTURE_EXTENSION_DESIGNS", ()) else v7.SUPPORTS) if is_pnas else GEMMA_DISCLOSED_MIXTURE_SUPPORTS if disclosed else SUPPORTS
+        if is_pnas:
+            if prompt_version == PROMPT_VERSION_V10 or mixture_variant in getattr(v7, "FIGURE5_MIXTURE_EXTENSION_DESIGNS", ()):
+                expected_supports = v7.supports_for_design(mixture_variant)
+            else:
+                expected_supports = v7.SUPPORTS
+        else:
+            expected_supports = GEMMA_DISCLOSED_MIXTURE_SUPPORTS if disclosed else SUPPORTS
         expected_rounds = v7.NUM_ROUNDS if is_pnas else GEMMA_DISCLOSED_MIXTURE_NUM_ROUNDS if disclosed else NUM_ROUNDS
         seed_registered = (
             seed in expected_seeds if disclosed or is_pnas

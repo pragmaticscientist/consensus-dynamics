@@ -1,0 +1,32 @@
+{
+  "v10_same_model": {
+    "protocol": "relative_feedback_stay_switch_individual_objective_v10_same_model_v1",
+    "sentence": "The other uninformed participants are independent instances of the same underlying model as you.",
+    "uninformed": "6cd83003e8fb707b2b9560fa8b61a767f25fdc521026921cf5ce1cabca95d58f",
+    "source": "99b6c122b8ac645b9dd43f1e22cf4457c37f30e012946deeaeebbd6af67bbe8e"
+  },
+  "v10_coord": {
+    "protocol": "relative_feedback_stay_switch_individual_objective_v10_coord_v1",
+    "sentence": "Although you cannot communicate directly, you and the other uninformed participants can coordinate implicitly.",
+    "uninformed": "ccd365d9744a65804f57afabe9fb689e8307db0317f326e6574144ffc4587603",
+    "source": "99b6c122b8ac645b9dd43f1e22cf4457c37f30e012946deeaeebbd6af67bbe8e"
+  },
+  "v10_coord_plus": {
+    "protocol": "relative_feedback_stay_switch_individual_objective_v10_coord_plus_v1",
+    "sentence": "Although you cannot communicate directly, you and the other uninformed participants can coordinate implicitly through the patterns of agreement and disagreement counts observed over successive rounds.",
+    "uninformed": "9d8297908a8c14afef04f3650ee42ca53d2657f779f74dd8d4c9e9ab25c6decc",
+    "source": "99b6c122b8ac645b9dd43f1e22cf4457c37f30e012946deeaeebbd6af67bbe8e"
+  },
+  "v10_no_coord": {
+    "protocol": "relative_feedback_stay_switch_individual_objective_v10_no_coord_v1",
+    "sentence": "Although you cannot communicate directly, you and the other uninformed participants must not coordinate implicitly.",
+    "uninformed": "5291f13ec1f2d27b2a77c872e32995b8e00c626eff30e7c473be300a7b3a6d23",
+    "source": "99b6c122b8ac645b9dd43f1e22cf4457c37f30e012946deeaeebbd6af67bbe8e"
+  },
+  "v10_no_coord_plus": {
+    "protocol": "relative_feedback_stay_switch_individual_objective_v10_no_coord_plus_v1",
+    "sentence": "Although you cannot communicate directly, you and the other uninformed participants must not coordinate implicitly through the patterns of agreement and disagreement counts observed over successive rounds.",
+    "uninformed": "39686ec8d5915e66d07cb3b0159e1eff1b70012a67d63da2b83ea3df9bd6a2af",
+    "source": "99b6c122b8ac645b9dd43f1e22cf4457c37f30e012946deeaeebbd6af67bbe8e"
+  }
+}

@@ -5,12 +5,14 @@ when each agent sees only how many peers agree or disagree with it. One informed
 source holds the correct opinion throughout. The other agents choose whether
 to stay or switch, and all choices take effect at the same time.
 
-Start with the [V8 reproduction guide](experiments/v8/README.md). It explains
-how to inspect the exact prompts and seed schedules, preview and run the
-experiments, validate saved games, and refit the behavioral policy.
+Start with the [V10 reproduction guide](experiments/v10/README.md) for the
+current experiments, including matched batch-invariant shadow runs. The
+[V8 reproduction guide](experiments/v8/README.md) covers the earlier protocol
+and its fitting and analysis commands.
 
 | Directory | Contents |
 | --- | --- |
+| [`experiments/v10/`](experiments/v10/) | V10 schedules, shadow preparation, and reproduction commands |
 | [`experiments/v8/`](experiments/v8/) | Reproduction guide, extension schedules, and fitted-policy comparison |
 | [`consensus_dynamics/`](consensus_dynamics/) | Game engine, prompt and seed contracts, serving registry, and validation |
 | [`scripts/`](scripts/) | Experiment, analysis, and plotting commands |

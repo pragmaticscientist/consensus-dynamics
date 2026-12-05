@@ -135,6 +135,8 @@ PROMPT_VERSION_V5 = "v5"
 PROMPT_VERSION_V6 = "v6"
 PROMPT_VERSION_V7 = "v7"
 PROMPT_VERSION_V8 = "v8"
+PROMPT_VERSION_V9 = "v9"
+PROMPT_VERSION_V10 = "v10"
 PROMPT_VERSIONS = (
     PROMPT_VERSION_V1,
     PROMPT_VERSION_V2,
@@ -145,6 +147,8 @@ PROMPT_VERSIONS = (
     PROMPT_VERSION_V6,
     PROMPT_VERSION_V7,
     PROMPT_VERSION_V8,
+    PROMPT_VERSION_V9,
+    PROMPT_VERSION_V10,
 )
 LEGACY_PROMPT_VERSION = PROMPT_VERSION_V1
 DEFAULT_PROMPT_VERSION = PROMPT_VERSION_V7
@@ -559,8 +563,12 @@ def protocol_for_variants(
     memory_condition: str | None = None,
     population_size: int = NUM_AGENTS,
 ) -> str:
-    if prompt_version in (PROMPT_VERSION_V7, PROMPT_VERSION_V8):
-        if prompt_version == PROMPT_VERSION_V8:
+    if prompt_version in (PROMPT_VERSION_V7, PROMPT_VERSION_V8, PROMPT_VERSION_V9, PROMPT_VERSION_V10):
+        if prompt_version == PROMPT_VERSION_V10:
+            from . import pnas_individual_v10 as v7
+        elif prompt_version == PROMPT_VERSION_V9:
+            from . import pnas_individual_v9 as v7
+        elif prompt_version == PROMPT_VERSION_V8:
             from . import pnas_individual_v8 as v7
         else:
             from . import pnas_individual_v7 as v7
@@ -773,14 +781,18 @@ def rules_for_instruction_variant(
     prompt_condition: str | None = None,
     population_size: int = NUM_AGENTS,
 ) -> str:
-    if prompt_version in (PROMPT_VERSION_V7, PROMPT_VERSION_V8):
-        if prompt_version == PROMPT_VERSION_V8:
+    if prompt_version in (PROMPT_VERSION_V7, PROMPT_VERSION_V8, PROMPT_VERSION_V9, PROMPT_VERSION_V10):
+        if prompt_version == PROMPT_VERSION_V10:
+            from . import pnas_individual_v10 as v7
+        elif prompt_version == PROMPT_VERSION_V9:
+            from . import pnas_individual_v9 as v7
+        elif prompt_version == PROMPT_VERSION_V8:
             from . import pnas_individual_v8 as v7
         else:
             from . import pnas_individual_v7 as v7
         if instruction_variant != INSTRUCTION_VARIANT_INDIVIDUAL_GOAL:
             raise ValueError("V7 has only an individual objective")
-        if prompt_version == PROMPT_VERSION_V8:
+        if prompt_version in (PROMPT_VERSION_V8, PROMPT_VERSION_V9, PROMPT_VERSION_V10):
             return v7.render(condition=prompt_condition, population_size=population_size)
         return _population_specific_text(v7.render(INDIVIDUAL_OBJECTIVE_RULES_V2, prompt_condition), population_size)
     if prompt_condition is not None:
@@ -840,6 +852,16 @@ def role_instructions(
         memory_condition=memory_condition,
         population_size=population_size,
     )
+    if prompt_version == PROMPT_VERSION_V10:
+        from . import pnas_individual_v10 as v10
+        return v10.role_instructions(is_source, prompt_condition=prompt_condition,
+            role_disclosure=role_disclosure, role_disclosure_count=role_disclosure_count,
+            population_size=population_size)
+    if prompt_version == PROMPT_VERSION_V9:
+        from . import pnas_individual_v9 as v9
+        return v9.role_instructions(is_source, prompt_condition=prompt_condition,
+            role_disclosure=role_disclosure, role_disclosure_count=role_disclosure_count,
+            population_size=population_size)
     if prompt_version == PROMPT_VERSION_V8:
         from . import pnas_individual_v8 as v8
         return v8.role_instructions(is_source, prompt_condition=prompt_condition,
@@ -915,13 +937,13 @@ def assigned_initial_prompt(agree_count: int, disagree_count: int, *,
                             prompt_version: str | None = None,
                             memory_condition: str | None = None) -> str:
     _validate_counts(agree_count, disagree_count, population_size=population_size)
-    if prompt_version == PROMPT_VERSION_V8:
-        if population_size != NUM_AGENTS and (
-            population_size not in population_scaling.POPULATIONS
+    if prompt_version in (PROMPT_VERSION_V8, PROMPT_VERSION_V9, PROMPT_VERSION_V10):
+        if population_size != 10 and (
+            prompt_version not in (PROMPT_VERSION_V8, PROMPT_VERSION_V10) or population_size not in population_scaling.POPULATIONS
             or prompt_condition is not None or memory_condition is not None
         ):
-            raise ValueError("V8 scaling requires the baseline observation")
-        actions = "SWITCH or STAY" if prompt_condition == "v8_switch_first" else "STAY or SWITCH"
+            raise ValueError("non-ten-person V10 observations require the registered full-history baseline")
+        actions = "SWITCH or STAY" if prompt_condition == f"{prompt_version}_switch_first" else "STAY or SWITCH"
         if memory_condition == LAST_STATE_ONLY:
             return (
                 "Among the other nine participants, "
@@ -956,13 +978,13 @@ def observation_prompt(agree_count: int, disagree_count: int, *,
                             prompt_version: str | None = None,
                             memory_condition: str | None = None) -> str:
     _validate_counts(agree_count, disagree_count, population_size=population_size)
-    if prompt_version == PROMPT_VERSION_V8:
-        if population_size != NUM_AGENTS and (
-            population_size not in population_scaling.POPULATIONS
+    if prompt_version in (PROMPT_VERSION_V8, PROMPT_VERSION_V9, PROMPT_VERSION_V10):
+        if population_size != 10 and (
+            prompt_version not in (PROMPT_VERSION_V8, PROMPT_VERSION_V10) or population_size not in population_scaling.POPULATIONS
             or prompt_condition is not None or memory_condition is not None
         ):
-            raise ValueError("V8 scaling requires the baseline observation")
-        actions = "SWITCH or STAY" if prompt_condition == "v8_switch_first" else "STAY or SWITCH"
+            raise ValueError("non-ten-person V10 observations require the registered full-history baseline")
+        actions = "SWITCH or STAY" if prompt_condition == f"{prompt_version}_switch_first" else "STAY or SWITCH"
         if memory_condition == LAST_STATE_ONLY:
             return (
                 "Among the other nine participants, "
@@ -1530,9 +1552,14 @@ def run_stay_switch_experiment(
     pricing_profile: str | None = None,
     continuation: Any = None,
 ) -> dict[str, Any]:
-    is_pnas = prompt_version in (PROMPT_VERSION_V7, PROMPT_VERSION_V8)
+    is_pnas = prompt_version in (PROMPT_VERSION_V7, PROMPT_VERSION_V8, PROMPT_VERSION_V9, PROMPT_VERSION_V10)
     if is_pnas:
-        if prompt_version == PROMPT_VERSION_V8:
+        if prompt_version == PROMPT_VERSION_V10:
+            from . import pnas_individual_v10 as v7
+        elif prompt_version == PROMPT_VERSION_V9:
+            from . import pnas_individual_v9 as v7
+            v7.check_prompt_contract()
+        elif prompt_version == PROMPT_VERSION_V8:
             from . import pnas_individual_v8 as v7
         else:
             from . import pnas_individual_v7 as v7
@@ -1543,11 +1570,11 @@ def run_stay_switch_experiment(
             majority_count=majority_follower_count, random_count=random_agent_count,
             role_disclosure=role_disclosure, role_disclosure_count=role_disclosure_count,
             correct_bit_override=correct_bit_override, prompt_condition=prompt_condition)
-    if prompt_version == PROMPT_VERSION_V8 and population_size in population_scaling.POPULATIONS:
+    if prompt_version in (PROMPT_VERSION_V8, PROMPT_VERSION_V10) and population_size in population_scaling.POPULATIONS:
         if memory_condition is not None or (
             agent_models is not None and any(value != model for value in agent_models.values())
         ):
-            raise ValueError("V8 scaling requires the homogeneous full-history baseline")
+            raise ValueError(f"{prompt_version.upper()} scaling requires the homogeneous full-history baseline")
     if (continuation is not None) != (protocol_variant == MASKED_EXPLORER_VARIANT):
         raise ValueError("saved continuation is restricted to the masked explorer protocol")
     if continuation is not None:
@@ -1894,7 +1921,9 @@ def run_stay_switch_experiment(
                 ),
             }
         )
-    if protocol_variant in (GEMMA_MIXTURE_PROTOCOL_VARIANT, risk_random.PROTOCOL_VARIANT) or (is_pnas and protocol_variant in (v7.MIXTURE_DESIGN, v7.RISK_RANDOM_DESIGN, *getattr(v7, "FIGURE5_UNDISCLOSED_EXTENSION_DESIGNS", ()))):
+    if (protocol_variant in (GEMMA_MIXTURE_PROTOCOL_VARIANT, risk_random.PROTOCOL_VARIANT)
+            or (is_pnas and protocol_variant in (v7.MIXTURE_DESIGN, v7.RISK_RANDOM_DESIGN, *getattr(v7, "FIGURE5_UNDISCLOSED_EXTENSION_DESIGNS", ())))
+            or (prompt_version == PROMPT_VERSION_V10 and protocol_variant == v7.RISK_MAJORITY_DESIGN)):
         import hashlib
         result["config"].update({
             "random_agent_indices": list(random_agent_indices),
@@ -1925,7 +1954,7 @@ def run_stay_switch_experiment(
     if execution_metadata is not None:
         result["config"]["execution_metadata"] = dict(execution_metadata)
     result["config"]["prompt_version"] = prompt_version
-    if prompt_version == PROMPT_VERSION_V8:
+    if prompt_version in (PROMPT_VERSION_V8, PROMPT_VERSION_V9, PROMPT_VERSION_V10):
         result["config"].update(decision_rounds=15, state_count=16)
     if is_pnas:
         result["config"]["prompt_sha256"] = v7.fingerprint(rules_for_instruction_variant(
