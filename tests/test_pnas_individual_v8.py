@@ -21,8 +21,13 @@ class V8RegistryContracts(unittest.TestCase):
     def test_family_cues_preserve_exact_old_text_and_only_append_privately(self):
         baseline = engine.role_instructions(False, prompt_version="v8", instruction_variant="individual_goal")
         source = engine.role_instructions(True, prompt_version="v8", instruction_variant="individual_goal")
-        for condition, clue in v8.CLUES.items():
-            self.assertEqual(clue, v7.CLUES[condition.replace("v8_", "v7_")])
+        expected = {key.replace("v7_", "v8_"): clue for key, clue in v7.CLUES.items()}
+        expected.update({
+            "v8_no_coord": v7.CLUES["v7_coord"].replace("can coordinate", "must not coordinate"),
+            "v8_no_coord_plus": v7.CLUES["v7_coord_plus"].replace("can coordinate", "must not coordinate"),
+        })
+        self.assertEqual(v8.CLUES, expected)
+        for condition, clue in expected.items():
             self.assertEqual(engine.rules_for_instruction_variant("individual_goal", prompt_version="v8",
                              prompt_condition=condition), baseline)
             self.assertEqual(engine.role_instructions(False, prompt_version="v8", instruction_variant="individual_goal",
@@ -38,15 +43,15 @@ class V8RegistryContracts(unittest.TestCase):
         self.assertEqual(changed, base.replace("and 0 otherwise.", "and −1 otherwise."))
         self.assertEqual(base.count("and 0 otherwise."), 1)
 
-    def test_fixed_previous_wave_is_3240_with_approved_ablations_and_baseline_first(self):
+    def test_fixed_schedule_is_3400_with_approved_ablations_and_baseline_first(self):
         expected = {"baseline": 80, "baseline-remaining": 100, "scripted-parents": 200,
-            "memory": 80, "fixed-shadow": 360, "caution-punishment": 80, "clues": 240,
+            "memory": 80, "fixed-shadow": 360, "caution-punishment": 80, "clues": 400,
             "scripted-mixtures": 900, "disclosed-mixtures": 320, "gemma-luna-mixtures": 320,
             "risk-random-mixtures": 160, "ablations": 160, "other-models": 240}
         self.assertEqual({family.key: family.games for family in v8.FAMILIES if not family.dynamic}, expected)
         plan = v8.schedule()
         self.assertEqual((plan["fixed_schedule_games"], plan["held_schedule_games"],
-                          plan["approved_fixed_schedule_games"]), (3240, 0, 3240))
+                          plan["approved_fixed_schedule_games"]), (3400, 0, 3400))
         self.assertEqual(plan["families"][0]["key"], "baseline")
         self.assertEqual((v8.NUM_DECISIONS, v8.NUM_ROUNDS), (15, 16))
         self.assertEqual((v8.SCORING_START_ROUND, v8.NUM_SCORED_ROUNDS), (1, 15))

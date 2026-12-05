@@ -132,8 +132,6 @@ class StaySwitchProtocolContractTests(unittest.TestCase):
                          "relative_feedback_stay_switch_individual_objective_v2_masked_explorer_v1")
         self.assertEqual(masked.RULES_SHA256,
                          "101f98ab7c3508cc661e3653fe3a11b7469d3a69fa0b0f04cce51be984b15f61")
-        self.assertEqual(masked.file_sha256(masked.COHORT_PATH),
-                         "ba7b5ae7d53bb34b4fbcb67aefe43490c9643f4da6be0d734b5a46300151c38f")
         for is_source in (False, True):
             self.assertEqual(
                 protocol.role_instructions(is_source, prompt_version="v2", instruction_variant="individual_goal",
@@ -144,6 +142,14 @@ class StaySwitchProtocolContractTests(unittest.TestCase):
             protocol.protocol_for_variants(protocol_variant=masked.PROTOCOL_VARIANT,
                                            prompt_version="v2", information_variant="baseline",
                                            instruction_variant="baseline")
+
+    def test_masked_explorer_cohort_hash_when_manifest_is_available(self) -> None:
+        from consensus_dynamics import gemma_masked_explorer as masked
+
+        if not masked.COHORT_PATH.is_file():
+            self.skipTest("the source release excludes the experiment cohort manifest")
+        self.assertEqual(masked.file_sha256(masked.COHORT_PATH),
+                         "ba7b5ae7d53bb34b4fbcb67aefe43490c9643f4da6be0d734b5a46300151c38f")
 
     def test_gemma_mixture_has_separate_frozen_v2_contract(self) -> None:
         from dataclasses import asdict
