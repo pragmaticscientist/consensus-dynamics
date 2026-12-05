@@ -1,4 +1,4 @@
-"""V8 Figure 3: native-audited inputs, outcome-balanced split, train-only unpenalized fits.
+"""Refit the Figure 3 policy from native-audited V8 or V10 baseline games.
 
 Uses the manuscript seven-parameter linear-clock policy and trusted frozen
 phase transitions. R0 is assigned; all scores cover decisions R1--R15 only.
@@ -59,7 +59,39 @@ def baseline(manifest_path):
     assert len(records)==40 and Counter((r['support'],r['replicate']) for r in records)==Counter(itertools.product(range(1,5),range(1,11)))
     return records
 
-def select_split(records):
+def baseline_v10(audit_path):
+    from consensus_dynamics import pnas_individual_v10 as v10
+
+    audit = load(audit_path)
+    if not (audit["native_validation"] and audit["terminal_inputs"] and audit["model"] == "gemma4-31b"):
+        raise ValueError("supply a terminal native audit of V10 Gemma4-31B baseline games")
+    hashes = {row["path"]: row["sha256"] for row in audit["inputs"]}
+    records = []
+    for task_id in audit["valid_task_ids"]:
+        support = int(task_id.split("/support-")[1].split("/")[0])
+        if support not in range(1, 5):
+            continue
+        replicate = int(task_id.rsplit("rep-", 1)[1])
+        task = audit["tasks"][task_id]
+        if task["status"] != "valid" or len(task["paths"]) != 1:
+            raise ValueError(f"ambiguous baseline artifact for {task_id}")
+        path = task["paths"][0]
+        game = load(path, hashes[path])
+        validate_artifact(game, label=path)
+        h = history(game)
+        if (game["config"]["prompt_version"] != "v10"
+                or game["config"]["protocol_variant"] not in (v10.BASELINE_DESIGN, v10.WRONG_MAJORITY_DESIGN)
+                or h[0].sum() != support or game["seed"] != v10.SEEDS[replicate - 1]):
+            raise ValueError(f"unexpected V10 baseline artifact: {task_id}")
+        records.append(dict(id=task_id, support=support, replicate=replicate, seed=game["seed"],
+                            path=path, sha256=hashes[path], h=h))
+    expected = Counter(itertools.product(range(1, 5), range(1, 11)))
+    if Counter((r["support"], r["replicate"]) for r in records) != expected:
+        raise ValueError("the refit requires all forty wrong-majority baseline games")
+    return records
+
+
+def select_split(records, previous=PREVIOUS_TRAINING_REPLICATES):
     counts={(r['replicate'],r['support']):int(r['h'][1:,1:].sum()) for r in records}
     scores={r:Fraction(sum(counts[r,s] for s in range(1,5)),4*135)*100 for r in range(1,11)}
     candidates=[]
@@ -73,11 +105,10 @@ def select_split(records):
             support_gaps_pp=list(map(float,gaps)),support_squared_gap_sum=float(sum(x*x for x in gaps)),
             exact_support_squared_gap_sum=str(sum(x*x for x in gaps))))
     eligible=sorted((r for r in candidates if r['eligible_orientation']),key=lambda r:(Fraction(r['exact_absolute_gap']),Fraction(r['exact_support_squared_gap_sum']),r['train_replicates']))
-    previous=PREVIOUS_TRAINING_REPLICATES
     chosen=next(row for row in eligible if row['train_replicates'] != previous)
     split=dict(**chosen,method='minimum_absolute_baseline_CC_gap_then_support_squared_gaps_then_lexicographic_train',
         metric='mean uninformed correctness over R1--R15; equal supports1--4; four games of each seed stay together',
-        candidate_partitions=252,unique_unoriented_partitions=126,previous_training_replicates_excluded=previous,orientation='replicate1 is training',outcome_balanced=True,
+        candidate_partitions=252,unique_unoriented_partitions=126,**({'previous_training_replicates_excluded':previous} if previous is not None else {}),orientation='replicate1 is training',outcome_balanced=True,
         fit_results_used=False,frozen_before_fitting=True,training_games=20,test_games=20,
         interpretation='Descriptive validation on disjoint histories: allocation uses observed baseline outcomes from both sets; not an unselected random test sample.')
     write('candidate-splits.csv',candidates);save('split.json',split)
@@ -141,21 +172,28 @@ def simulate(task):
 def main():
     global OUT, simple
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, required=True)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--manifest", type=Path, help="native V8 baseline cohort manifest")
+    inputs.add_argument("--v10-native-audit", type=Path, help="native V10 Gemma baseline audit")
     parser.add_argument("--output-root", type=Path, required=True)
-    parser.add_argument("--simple-fit", choices=("map", "mle"), default="map",
-                        help="MAP for the simple manuscript comparisons, or MLE for the penalty-removal sensitivity run")
+    parser.add_argument("--simple-fit", choices=("map", "mle"),
+                        help="simple-model estimation (default: MAP for V8, MLE for V10)")
     parser.add_argument("--rollouts", type=int, default=5000, help="simulations per support and fitted fold")
     parser.add_argument("--workers", type=int, default=int(os.environ.get('SLURM_CPUS_PER_TASK', '1')))
     options = parser.parse_args()
     if options.rollouts < 2 or options.workers < 1:
         parser.error("require at least two rollouts and one worker")
+    version = "v10" if options.v10_native_audit else "v8"
+    options.simple_fit = options.simple_fit or ("mle" if version == "v10" else "map")
     if options.simple_fit == "mle":
         simple = simple_mle
     OUT = options.output_root.resolve()
-    started=time.time();records=baseline(options.manifest)
+    started = time.time()
+    records = baseline_v10(options.v10_native_audit) if version == "v10" else baseline(options.manifest)
     OUT.mkdir(parents=True, exist_ok=False)
-    split=select_split(records);train=split['train_replicates'];test=split['test_replicates']
+    previous = None if version == "v10" else PREVIOUS_TRAINING_REPLICATES
+    split = select_split(records, previous=previous)
+    train, test = split["train_replicates"], split["test_replicates"]
     write('games.csv',[{k:v for k,v in r.items() if k!='h'}|dict(cc_percent=100*float(r['h'][1:,1:].mean()),split='train' if r['replicate'] in train else 'test') for r in records])
     fits={};coef=[];losses=[];tasks=[];heldout=[r for r in records if r['replicate'] in test]
     for deleted in (0,*train):
@@ -178,7 +216,7 @@ def main():
                 losses.append(dict(policy=kind,heldout_games=20,heldout_actions=len(pred),log_loss=sum(r['log_loss'] for r in pred)/len(pred),brier=sum(r['brier'] for r in pred)/len(pred),deterministic_contradictions=sum(math.isinf(r['log_loss']) for r in pred)))
         print('FIT_COMPLETE '+fold,flush=True)
     assert fits['point']['full']['free_coefficients']==7
-    save('fitted-policy.json',dict(status='complete',prompt_version='v8',family='gemma4_single_clock_policy_v1',clock='linear_only',regularization='none',train_replicates=train,evaluation_replicates=test,training_games=20,evaluation_games=20,training_actions=2700,heldout_actions=2700,split_sha256=sha(OUT/'split.json'),fits=fits));write('coefficients.csv',coef);write('heldout-losses.csv',losses)
+    save('fitted-policy.json',dict(status='complete',prompt_version=version,family='gemma4_single_clock_policy_v1',clock='linear_only',regularization='none',train_replicates=train,evaluation_replicates=test,training_games=20,evaluation_games=20,training_actions=2700,heldout_actions=2700,split_sha256=sha(OUT/'split.json'),fits=fits));write('coefficients.csv',coef);write('heldout-losses.csv',losses)
     curves=[];exposure=[]
     with ProcessPoolExecutor(max_workers=options.workers) as pool:
         for i,(rows,e) in enumerate(pool.map(simulate,tasks),1):
