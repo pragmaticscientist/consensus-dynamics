@@ -14,7 +14,6 @@ from typing import Any
 from huggingface_hub import HfApi, snapshot_download
 
 
-MODEL_ROOT = Path("/lustre/fswork/projects/rech/myv/uvg58ze/pilot-amos-open-weight-individual-models")
 LOCK_NAME = "small-pseudocode-model-lock-20260920-r1.json"
 MODELS: dict[str, dict[str, Any]] = {
     "gemma2-9b": {
@@ -125,9 +124,12 @@ def select(keys: list[str]) -> tuple[str, ...]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", nargs="*", default=[])
-    parser.add_argument("--model-root", type=Path, default=MODEL_ROOT)
+    parser.add_argument("--model-root", type=Path, default=os.environ.get("AMOS_MODEL_ROOT") or None,
+                        help="checkpoint directory (defaults to AMOS_MODEL_ROOT)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
+    if not args.dry_run and args.model_root is None:
+        parser.error("set AMOS_MODEL_ROOT or pass --model-root to stage checkpoints")
     selected = select(args.models)
     api = HfApi()
     resolved: dict[str, str] = {}
