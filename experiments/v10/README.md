@@ -69,6 +69,38 @@ receipt(s) and `pnas_v10_controller audit --help` to build a hash-pinned
 native audit from terminal jobs. Preserve the native definitions and audits
 together with the generated games.
 
+## Figure 2: Replacing one Gemma agent with a majority follower
+
+Run this offline workflow with the native terminal audit of the dedicated
+40-game V10 `one-majority-follower` campaign. That audit pins the original
+all-Gemma baseline audit and the assigned follower in each pair through its
+native `definition.json`. Keep the referenced files accessible at their
+recorded paths. The audited game artifacts are inputs to this workflow.
+
+```bash
+python -m scripts.analysis.reproduce_pnas_v10_figure2 \
+  --wrong-majority-audit "$RUNS/one-majority-follower-native-audit.json" \
+  --output-dir "$RUNS/figure2"
+```
+
+The command writes `one-majority-follower.pdf`, `plotted-data.csv`,
+`paired-games.csv`, and `summary.json`. The figure compares the same agent
+position in 40 matched pairs with initial correct supports 1–4 and ten seeds
+per support. Each curve averages R1 through the displayed round at that
+position. Whiskers show one SEM across the ten seed means after averaging the
+four supports within each seed. At R15, mean CC is 35.2% for Gemma4-31B and
+19.0% for the majority follower.
+
+Add `--mixture-audit "$RUNS/scripted-mixtures-native-audit.json"` to reproduce
+the manuscript's separate comparison across all nine initial supports. Use
+the archived mixture union audit or a terminal audit from the V10
+`scripted-mixtures` campaign. This comparison uses the first five seeds from
+the dedicated campaign at supports 1–4 and the audited one-follower mixtures
+at supports 5–9, all paired with the same audited all-Gemma baseline. The
+45 pairs give 71.0% for Gemma4-31B and 62.5% for the follower, a decrease of
+8.4 percentage points. The plotted cohort remains the 40 wrong-majority
+pairs. Both analyses run locally from saved games and require no inference.
+
 ## Shadow experiments and the Methods table
 
 The batch-invariant comparison first regenerates 40 unmasked Gemma games
